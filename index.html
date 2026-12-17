@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro3D v7.1.0</title>
+<style>body{margin:0;overflow:hidden;background:#111}canvas{display:block;width:100vw;height:100vh}</style>
+</head><body><canvas id="c"></canvas>
+<script src="micro3d.js"></script>
+<script>
+const {WebGLRenderer,Scene,PerspectiveCamera,Mesh,BoxGeometry,MeshPhysicalMaterial,DirectionalLight,OrbitControls}=Micro3D;
+const canvas=document.getElementById('c');canvas.width=innerWidth;canvas.height=innerHeight;
+const renderer=new WebGLRenderer(canvas);const scene=new Scene();
+const camera=new PerspectiveCamera(45,innerWidth/innerHeight,0.1,200);
+camera.position={x:0,y:2.2,z:6.5};
+scene.add(new DirectionalLight({position:{x:5,y:8,z:5}}));
+const cube=new Mesh(new BoxGeometry(1.6,1.6,1.6),{material:new MeshPhysicalMaterial({color:[0.2,0.6,1,1],roughness:0.25,metalness:0.1})});
+scene.add(cube);const controls=new OrbitControls(camera,canvas);
+function animate(t){cube.rotation.x=t*0.001;cube.rotation.y=t*0.0014;if(controls.update)controls.update();renderer.render(scene,camera);requestAnimationFrame(animate);}
+requestAnimationFrame(animate);
+</script></body></html>
