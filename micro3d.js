@@ -5369,7 +5369,7 @@
 
                         vec3 lighting = uAmbientColor * diffuseAlbedo;
 
-                        for (int i = 0; i < ${MAX_HemiLight_PLACEHOLDER}; i++) {
+                        for (int i = 0; i < ${MAX_DIR_LIGHTS}; i++) {
                             if (i >= uHemiLightCount) break;
                             float hFactor = N.y * 0.5 + 0.5;
                             vec3 hemiCol = mix(uHemiGroundColors[i], uHemiSkyColors[i], hFactor) * uHemiIntensities[i];
@@ -5458,7 +5458,7 @@
 
                         if (uSRGBOutput) lighting = pow(max(lighting, vec3(0.0)), vec3(1.0 / 2.2));
                         fragColor = vec4(lighting, alpha);
-                    }`.replace("${MAX_HemiLight_PLACEHOLDER}", String(MAX_DIR_LIGHTS))
+                    }`
                 : `precision mediump float;
 
                     varying vec3 vWorldPos;

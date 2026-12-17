@@ -2,18 +2,35 @@
 <html lang="tr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Micro3D v7.1.0</title>
-<style>body{margin:0;overflow:hidden;background:#111}canvas{display:block;width:100vw;height:100vh}</style>
-</head><body><canvas id="c"></canvas>
-<script src="micro3d.js"></script>
+<style>body{margin:0;overflow:hidden;background:#202830;color:#fff;font-family:sans-serif}canvas{display:block;width:100vw;height:100vh}#hata{position:fixed;top:0;left:0;right:0;padding:12px;background:#900;white-space:pre-wrap;display:none;z-index:9}</style>
+</head><body><div id="hata"></div><canvas id="c"></canvas>
 <script>
-const {WebGLRenderer,Scene,PerspectiveCamera,Mesh,BoxGeometry,MeshPhysicalMaterial,DirectionalLight,OrbitControls}=Micro3D;
-const canvas=document.getElementById('c');canvas.width=innerWidth;canvas.height=innerHeight;
-const renderer=new WebGLRenderer(canvas);const scene=new Scene();
-const camera=new PerspectiveCamera(45,innerWidth/innerHeight,0.1,200);
-camera.position={x:0,y:2.2,z:6.5};
-scene.add(new DirectionalLight({position:{x:5,y:8,z:5}}));
-const cube=new Mesh(new BoxGeometry(1.6,1.6,1.6),{material:new MeshPhysicalMaterial({color:[0.2,0.6,1,1],roughness:0.25,metalness:0.1})});
-scene.add(cube);const controls=new OrbitControls(camera,canvas);
-function animate(t){cube.rotation.x=t*0.001;cube.rotation.y=t*0.0014;if(controls.update)controls.update();renderer.render(scene,camera);requestAnimationFrame(animate);}
-requestAnimationFrame(animate);
+function hataGoster(m){var e=document.getElementById('hata');e.style.display='block';e.textContent='HATA: '+m;}
+function basla(){
+ try{
+  const {WebGLRenderer,Scene,PerspectiveCamera,Mesh,BoxGeometry,MeshBasicMaterial,DirectionalLight}=Micro3D;
+  const canvas=document.getElementById('c');canvas.width=innerWidth;canvas.height=innerHeight;
+  const renderer=new WebGLRenderer(canvas,{shadows:false,clearColor:[0.12,0.16,0.22,1]});
+  const scene=new Scene();
+  const camera=new PerspectiveCamera(45,innerWidth/innerHeight,0.1,200);
+  camera.position={x:0,y:2.2,z:6.5};
+  scene.add(new DirectionalLight({position:{x:5,y:8,z:5}}));
+  const cube=new Mesh(new BoxGeometry(1.6,1.6,1.6),{material:new MeshBasicMaterial({color:[0.2,0.6,1,1]})});
+  scene.add(cube);
+  function animate(t){cube.rotation.x=t*0.001;cube.rotation.y=t*0.0014;renderer.render(scene,camera);requestAnimationFrame(animate);}
+  requestAnimationFrame(animate);
+ }catch(err){hataGoster(err.message);}
+}
+var s=document.createElement('script');
+s.src='micro3d.js';
+s.onload=function(){ if(typeof Micro3D!=='undefined') basla(); else yukleYedek(); };
+s.onerror=yukleYedek;
+document.head.appendChild(s);
+function yukleYedek(){
+ var s2=document.createElement('script');
+ s2.src='https://ahmetayazbaba308-lgtm.github.io/micro3d/micro3d.js';
+ s2.onload=function(){ if(typeof Micro3D!=='undefined') basla(); else hataGoster('micro3d.js yuklendi ama Micro3D tanimlanmadi'); };
+ s2.onerror=function(){ hataGoster('micro3d.js bulunamadi. index.html ile ayni klasorde olmali.'); };
+ document.head.appendChild(s2);
+}
 </script></body></html>
